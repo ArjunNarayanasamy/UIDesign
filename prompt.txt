@@ -1,0 +1,179 @@
+Act as a senior frontend architect. Focus on scalability, clean code, and extensibility.
+
+Build a web application with a split-screen layout and backend integration.
+
+## 1. Layout
+
+* The application should use a full-screen responsive layout.
+* Split the screen into two sections:
+
+  * Left section: 75% width (Main Whiteboard Area)
+  * Right section: 25% width (Chat Panel)
+
+---
+
+## 2. Left Section (Whiteboard Renderer)
+
+* Background: white
+
+* Purpose: render dynamic output based on backend response
+
+* It should support rendering:
+
+  * HTML content
+  * Tables
+  * Styled components (CSS-based)
+  * Charts/graphs (if data provided)
+
+* The renderer should:
+
+  * Accept structured JSON data
+  * Convert JSON → visual output (HTML/CSS)
+  * Be modular so new render types can be added later
+
+* Should support scrolling when content overflows
+
+---
+
+## 3. Right Section (Chat Panel)
+
+* Fixed width (25%)
+
+* Contains:
+
+  * Scrollable chat message list
+  * Input box at bottom
+  * Send button
+
+* Behavior:
+
+  * Works similar to ChatGPT interface
+  * Messages aligned:
+
+    * User messages → right
+    * System responses → left
+
+---
+
+## 4. API Integration
+
+When user types a message and clicks "Send":
+
+### Request:
+
+* Make a POST request to:
+  /chatreq/submit
+
+* Request body (JSON):
+
+```json
+{
+  "userId": "<string>",
+  "sessionId": "<string>",
+  "message": "<user_input>",
+  "timestamp": "<current_time>",
+  "metadata": {
+    "client": "web",
+    "version": "1.0",
+    "additionalContext": {}
+  }
+}
+```
+
+---
+
+### Response:
+
+* The backend returns JSON response.
+
+Example:
+
+```json
+{
+  "chatResponse": "<text reply>",
+  "renderData": {
+    "type": "table | html | chart | custom",
+    "content": {}
+  }
+}
+```
+
+---
+
+## 5. Frontend Behavior
+
+On receiving response:
+
+1. Update chat panel:
+
+   * Append user message
+   * Append system response (chatResponse)
+
+2. Update whiteboard:
+
+   * Parse renderData
+   * Dynamically render content based on type:
+
+     * "table" → render table
+     * "html" → render raw HTML safely
+     * "chart" → render graph (use chart library)
+     * "custom" → extensible renderer
+
+---
+
+## 6. Component Structure
+
+Design using reusable React components:
+
+* AppLayout
+* WhiteboardRenderer
+* ChatPanel
+* ChatMessage
+* ChatInput
+* ApiService
+
+---
+
+## 7. State Management
+
+Maintain:
+
+* messages[] → chat history
+* sessionId
+* userId
+* renderData → latest visual output
+
+---
+
+## 8. Technical Requirements
+
+* Use React (functional components)
+* Use Tailwind CSS for styling
+* Use Axios or Fetch for API calls
+* Clean separation of concerns:
+
+  * UI components
+  * API layer
+  * Rendering logic
+
+---
+
+## 9. Extensibility
+
+* Renderer should be pluggable:
+
+  * Easy to add new render types in future
+* API payload should allow additional fields without breaking UI
+
+---
+
+## 10. UX Enhancements (Optional but preferred)
+
+* Loading indicator while API call is in progress
+* Disable send button while waiting for response
+* Auto-scroll chat to latest message
+* Error handling for failed API calls
+
+---
+
+Generate clean, production-quality React code with proper folder structure and reusable components.
